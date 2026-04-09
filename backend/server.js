@@ -14,7 +14,7 @@ import aiRoutes from "./routes/aiRoutes.js";
 
 const app = express();
 const PORT = Number(process.env.PORT ?? 5000);
-const FRONTEND_ORIGIN = process.env.FRONTEND_ORIGIN ?? "http://localhost:5173";
+const FRONTEND_ORIGIN = (process.env.FRONTEND_ORIGIN ?? "http://localhost:5173").replace(/\/$/, "");
 
 app.use(
   cors({
